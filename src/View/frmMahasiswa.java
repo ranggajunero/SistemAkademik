@@ -5,7 +5,10 @@
  */
 package View;
 
+import Controller.Controller_Mahasiswa;
+import javax.swing.JTable;
 import java.awt.TextField;
+import java.awt.event.KeyEvent;
 import javax.swing.JTable;
 
 /**
@@ -13,7 +16,7 @@ import javax.swing.JTable;
  * @author user
  */
 public class frmMahasiswa extends javax.swing.JFrame {
-
+    Controller.Controller_Mahasiswa controller;
     /**
      * Creates new form frmMahasiswa
      */
@@ -21,6 +24,9 @@ public class frmMahasiswa extends javax.swing.JFrame {
         initComponents();
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle(".::: Entri Data Mahasiswa :::");
+        setLocationRelativeTo(this);
+        controller = new Controller_Mahasiswa(this);
+        controller.reset();
     }
 
     public JTable getTblMahasiswa() {
@@ -100,14 +106,42 @@ public class frmMahasiswa extends javax.swing.JFrame {
         lblAlamat.setText("Alamat:");
 
         cmdTambah.setText("Tambah");
+        cmdTambah.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmdTambahActionPerformed(evt);
+            }
+        });
 
         cmdUbah.setText("Uban");
+        cmdUbah.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmdUbahActionPerformed(evt);
+            }
+        });
 
         cmdHapus.setText("Hapus");
+        cmdHapus.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmdHapusActionPerformed(evt);
+            }
+        });
 
         cmdBatal.setText("Batal");
+        cmdBatal.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmdBatalActionPerformed(evt);
+            }
+        });
 
         txtNIM.setText("textField1");
+        txtNIM.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtNIMKeyPressed(evt);
+            }
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtNIMKeyReleased(evt);
+            }
+        });
 
         txtNama.setText("textField2");
 
@@ -124,6 +158,11 @@ public class frmMahasiswa extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tblMahasiswa.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblMahasiswaMouseClicked(evt);
+            }
+        });
         jScrollPane3.setViewportView(tblMahasiswa);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -186,6 +225,52 @@ public class frmMahasiswa extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void cmdTambahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdTambahActionPerformed
+        // TODO add your handling code here:
+        controller.insert();
+        controller.reset();
+    }//GEN-LAST:event_cmdTambahActionPerformed
+
+    private void cmdUbahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdUbahActionPerformed
+        // TODO add your handling code here:
+        controller.update();
+        controller.reset();
+    }//GEN-LAST:event_cmdUbahActionPerformed
+
+    private void cmdHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdHapusActionPerformed
+        // TODO add your handling code here:
+        controller.delete();
+        controller.reset();
+    }//GEN-LAST:event_cmdHapusActionPerformed
+
+    private void cmdBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdBatalActionPerformed
+        // TODO add your handling code here:
+        controller.reset();
+    }//GEN-LAST:event_cmdBatalActionPerformed
+
+    private void tblMahasiswaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblMahasiswaMouseClicked
+        // TODO add your handling code here:
+        controller.isiField(tblMahasiswa.getSelectedRow());
+        this.txtNama.requestFocus();
+    }//GEN-LAST:event_tblMahasiswaMouseClicked
+
+    private void txtNIMKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtNIMKeyReleased
+        // TODO add your handling code here:
+        controller.isiTabelCari();
+    }//GEN-LAST:event_txtNIMKeyReleased
+
+    private void txtNIMKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtNIMKeyPressed
+        // TODO add your handling code here:
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            if (txtNIM.getText().isEmpty()) {
+                controller.reset();
+            } else {
+                controller.isiTabelCari();
+                this.txtNama.requestFocus();
+            }
+        }
+    }//GEN-LAST:event_txtNIMKeyPressed
 
     /**
      * @param args the command line arguments

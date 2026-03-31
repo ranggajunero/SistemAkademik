@@ -43,6 +43,11 @@ public class MenuAkademik extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         mnuFile.setText("File");
+        mnuFile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                mnuFileActionPerformed(evt);
+            }
+        });
 
         mnuMahasiswa.setText("Mahasiswa");
         mnuMahasiswa.addActionListener(new java.awt.event.ActionListener() {
@@ -89,9 +94,17 @@ public class MenuAkademik extends javax.swing.JFrame {
 
     private void mnuMahasiswaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuMahasiswaActionPerformed
         // TODO add your handling code here:
-        frmMahasiswa mhs = new frmMahasiswa();
-        mhs.setLocationRelativeTo(null);
+                View.frmMahasiswa objMhs = new View.frmMahasiswa();
+                objMhs.setLocationRelativeTo(this);
+                objMhs.setVisible(true);
     }//GEN-LAST:event_mnuMahasiswaActionPerformed
+
+    private void mnuFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuFileActionPerformed
+        // TODO add your handling code here:
+        View.frmMahasiswa objMhs = new View.frmMahasiswa();
+        objMhs.setLocationRelativeTo(this);
+        objMhs.setVisible(true);
+    }//GEN-LAST:event_mnuFileActionPerformed
 
     /**
      * @param args the command line arguments

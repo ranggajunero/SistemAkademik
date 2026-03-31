@@ -29,7 +29,8 @@ public class DAO_Mahasiswa implements DAO_Interface<varMahasiswa>{
     String INSERT = "INSERT INTO mahasiswa(NIM, nama, alamat) VALUES(?,?,?)";
     String UPDATE = "UPDATE mahasiswa SET nama=?, alamat=? WHERE NIM=?";
     String DELETE = "DELETE FROM mahasiswa WHERE NIM=?";
-    String SELECT = "SELECT * FROM mahasiswa";
+    String SELECT_ALL = "SELECT * FROM mahasiswa";
+    String SELECT_CARI = "SELECT * FROM mahasiswa WHERE NIM LIKE ?";
     String CARI = "SELECT * FROM mahasiswa WHERE NIM LIKE ?";    
 
     @Override
@@ -104,7 +105,7 @@ public class DAO_Mahasiswa implements DAO_Interface<varMahasiswa>{
         try {
             st = null;
             list = new ArrayList<varMahasiswa>();
-            st = conn.prepareStatement(SELECT);
+            st = conn.prepareStatement(SELECT_ALL);
             ResultSet rs = st.executeQuery();
 
             while (rs.next()) {
@@ -132,7 +133,7 @@ public class DAO_Mahasiswa implements DAO_Interface<varMahasiswa>{
         try {
             st = null;
             list = new ArrayList<varMahasiswa>();
-            st = conn.prepareStatement(SELECT);
+            st = conn.prepareStatement(SELECT_CARI);
             st.setString(1, "%" + key + "%");
             ResultSet rs = st.executeQuery();
 
